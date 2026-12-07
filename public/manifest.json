@@ -1,8 +1,9 @@
 {
   "name": "CoreMenu",
   "short_name": "CoreMenu",
-  "description": "Self-hosted recipe book, weekly meal prep planner, pantry & leftover stash, and smart aisle-grouped grocery lists.",
+  "description": "Self-hosted recipe book, weekly meal prep planner, Neapolitan pizza dough calculator, pantry & leftover stash, and smart aisle-grouped grocery lists.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0c1020",
   "theme_color": "#6d5dfc",
@@ -12,6 +13,22 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pizza Dough Calculator",
+      "short_name": "Pizza Dough",
+      "description": "Calculate Neapolitan pizza dough weights and yeast",
+      "url": "/pizza-dough",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "New Recipe",
+      "short_name": "New Recipe",
+      "description": "Add a recipe to your CoreMenu cookbook",
+      "url": "/recipes/new",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
     }
   ]
 }

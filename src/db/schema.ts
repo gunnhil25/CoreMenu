@@ -17,6 +17,7 @@ import type {
   MealType,
   PantryLocation,
   PantryMatchFlag,
+  PizzaDoughPreset,
   RecipeIngredient,
   RecipeStep,
   UnitSystem,
@@ -56,6 +57,10 @@ export const householdSettings = pgTable("household_settings", {
   defaultStores: jsonb("default_stores")
     .$type<string[]>()
     .default(["Woolworths", "Coles", "Aldi", "Butcher", "Asian Grocer"])
+    .notNull(),
+  pizzaPresets: jsonb("pizza_presets")
+    .$type<PizzaDoughPreset[]>()
+    .default([])
     .notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

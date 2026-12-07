@@ -100,6 +100,10 @@ CoreMenu inspects `X-Forwarded-Proto` automatically for `HttpOnly` session cooki
 * **"What Can I Cook?"** ranks your recipes by pantry ingredient match percentage.
 * **Batch-Cook & Leftover Stash** tracks prepped fridge/freezer containers and lets you decrement portions (`-1 Eaten`) or slot leftovers onto the weekly planner.
 
+### 6. Neapolitan Pizza Dough Calculator (`/pizza-dough`)
+* **Built-In & Custom Presets**: Switch between **Official DOP Vera Pizza Napoletana (AVPN — Naples)**, **My Custom Neapolitan**, **24h Cold-Ferment**, **Canotto (68%)**, **Sourdough**, or your own saved custom presets.
+* **Full Yeast & Baker's % Engine**: Supports **CY** (Compressed Yeast), **ADY** (Active Dry Yeast), **IDY** (Instant Dry Yeast), **SSD** (Stiff SourDough, 50% hydration), and **LSD** (Liquid SourDough, 100% hydration) with fermentation time/temp modeling or manual yeast %, `g` / `mg` display toggle, sourdough flour/water deduction, AVPN DOP compliance badge, and one-click **Save Batch to Recipe Book**.
+
 ---
 
 ## ⚙️ Environment Variables

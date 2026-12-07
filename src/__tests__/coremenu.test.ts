@@ -46,6 +46,17 @@ import { generateGroceryListFromPlanAction, completeGroceryListAction } from "@/
 import type { RecipeRecord } from "@/lib/types";
 import { detectImageFormat, isSafeUploadFilename } from "@/lib/uploads";
 import { buildPostgresClientConfig } from "@/db";
+import {
+  BUILT_IN_PIZZA_PRESETS,
+  calculatePizzaDough,
+  evaluateAvpnCompliance,
+  formatYeastWeight,
+} from "@/lib/pizza-dough";
+import {
+  deleteCustomPizzaPresetAction,
+  saveCustomPizzaPresetAction,
+  savePizzaDoughAsRecipeAction,
+} from "@/actions/pizza";
 
 describe("CoreMenu Unit & Conversion Engine", () => {
   it("normalizes units and scales servings accurately", () => {
@@ -458,5 +469,163 @@ describe("CoreMenu Auth, Store & Server Actions Lifecycle", () => {
     if (fallback.mode === "url") {
       expect(fallback.url).toBe("postgres://u:p@localhost:5432/mydb");
     }
+  });
+});
+
+describe("CoreMenu Neapolitan Pizza Dough Calculator", () => {
+  beforeEach(() => {
+    resetMemoryStore();
+    setTestSession(null);
+  });
+
+  it("computes Official AVPN DOP Naples dough weights and compliance accurately", () => {
+    const dop = BUILT_IN_PIZZA_PRESETS[0];
+    const res = calculatePizzaDough({
+      doughBalls: dop.doughBalls,
+      ballWeightG: dop.ballWeightG,
+      hydrationPct: dop.hydrationPct,
+      saltPct: dop.saltPct,
+      oilPct: dop.oilPct,
+      yeastType: dop.yeastType,
+      yeastMode: dop.yeastMode,
+      manualYeastPct: dop.manualYeastPct,
+      rtHours: dop.rtHours,
+      rtTempC: dop.rtTempC,
+      ctHours: dop.ctHours,
+      ctTempC: dop.ctTempC,
+      residuePct: 0,
+    });
+
+    expect(res.targetDoughG).toBe(1500);
+    expect(res.oilG).toBe(0);
+    expect(res.avpnCompliance.isCompliant).toBe(true);
+    expect(res.avpnCompliance.reasons).toEqual([]);
+    expect(res.flourG + res.waterG + res.saltG + res.oilG + res.yeastG).toBeCloseTo(1500, 0);
+    expect(res.yeastMg).toBe(Math.round(res.yeastG * 1000));
+    expect(formatYeastWeight(0.58, "mg")).toBe("580 mg");
+    expect(formatYeastWeight(0.58, "g")).toBe("0.58 g");
+
+    const nonDop = evaluateAvpnCompliance({
+      ballWeightG: 200,
+      hydrationPct: 68,
+      saltPct: 3.0,
+      oilPct: 2.0,
+      rtHours: 4,
+      ctHours: 0,
+    });
+    expect(nonDop.isCompliant).toBe(false);
+    expect(nonDop.reasons.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("calculates custom 6x200g batches across CY, ADY, IDY, SSD, and LSD with sourdough water/flour deduction", () => {
+    const base = {
+      doughBalls: 6,
+      ballWeightG: 200,
+      hydrationPct: 60,
+      saltPct: 3,
+      oilPct: 2.5,
+      yeastMode: "fermentation" as const,
+      manualYeastPct: 0.1,
+      rtHours: 6,
+      rtTempC: 21,
+      ctHours: 18,
+      ctTempC: 4,
+      residuePct: 0,
+    };
+
+    const cy = calculatePizzaDough({ ...base, yeastType: "CY" });
+    const ady = calculatePizzaDough({ ...base, yeastType: "ADY" });
+    const idy = calculatePizzaDough({ ...base, yeastType: "IDY" });
+    expect(idy.yeastG).toBeLessThan(ady.yeastG);
+    expect(ady.yeastG).toBeLessThan(cy.yeastG);
+    expect(cy.oilG).toBeGreaterThan(0);
+    expect(cy.flourG + cy.waterG + cy.saltG + cy.oilG + cy.yeastG).toBeCloseTo(1200, 0);
+
+    // Sourdough SSD (50% hydration) & LSD (100% hydration) deduct starter flour & water from added totals
+    const ssd = calculatePizzaDough({ ...base, yeastType: "SSD" });
+    expect(ssd.isSourdough).toBe(true);
+    expect(ssd.starterFlourG + ssd.starterWaterG).toBeCloseTo(ssd.yeastG, 0);
+    expect(ssd.flourG + ssd.starterFlourG).toBeCloseTo(ssd.totalFlourG, 0);
+    expect(ssd.waterG + ssd.starterWaterG).toBeCloseTo(ssd.totalWaterG, 0);
+    expect(ssd.starterFlourG).toBeGreaterThan(ssd.starterWaterG);
+
+    const lsd = calculatePizzaDough({ ...base, yeastType: "LSD" });
+    expect(lsd.isSourdough).toBe(true);
+    expect(lsd.starterFlourG).toBeCloseTo(lsd.starterWaterG, 0);
+    expect(lsd.flourG + lsd.waterG + lsd.saltG + lsd.oilG + lsd.yeastG).toBeCloseTo(1200, 0);
+
+    // Warmer room temp or longer hours reduces yeast needed
+    const shortWarm = calculatePizzaDough({ ...base, yeastType: "IDY", rtHours: 4, rtTempC: 25, ctHours: 0 });
+    const shortCool = calculatePizzaDough({ ...base, yeastType: "IDY", rtHours: 4, rtTempC: 18, ctHours: 0 });
+    expect(shortWarm.yeastG).toBeLessThan(shortCool.yeastG);
+
+    // Manual % mode uses exact specified baker's percentage
+    const manual = calculatePizzaDough({
+      ...base,
+      yeastType: "IDY",
+      yeastMode: "manual_pct",
+      manualYeastPct: 0.25,
+    });
+    expect(manual.effectiveYeastPct).toBe(0.25);
+    expect(manual.yeastG).toBeCloseTo(manual.flourG * 0.0025, 2);
+  });
+
+  it("persists custom pizza presets and exports dough batches to the CoreMenu Recipe Book", async () => {
+    const setup = await setupInitialAdminAction({
+      name: "Pizzaiolo",
+      email: "pizza@coremenu.local",
+      password: "Password123!",
+      preferredUnits: "metric",
+      seedMode: "clean",
+    });
+    expect(setup.success).toBe(true);
+
+    const saved = await saveCustomPizzaPresetAction({
+      name: "Weekend 6x200g",
+      doughBalls: 6,
+      ballWeightG: 200,
+      hydrationPct: 60,
+      saltPct: 3,
+      oilPct: 2,
+      yeastType: "IDY",
+      yeastMode: "fermentation",
+      manualYeastPct: 0.08,
+      rtHours: 6,
+      rtTempC: 21,
+      ctHours: 18,
+      ctTempC: 4,
+      residuePct: 0,
+    });
+    expect(saved.success).toBe(true);
+    expect(saved.presets).toHaveLength(1);
+    const settingsAfterSave = await store.getHouseholdSettings();
+    expect(settingsAfterSave.pizzaPresets?.some((p) => p.name === "Weekend 6x200g")).toBe(true);
+
+    const exportedRecipe = await savePizzaDoughAsRecipeAction({
+      title: "Saturday Neapolitan Batch",
+      doughInput: {
+        doughBalls: 6,
+        ballWeightG: 200,
+        hydrationPct: 60,
+        saltPct: 3,
+        oilPct: 2,
+        yeastType: "IDY",
+        yeastMode: "fermentation",
+        manualYeastPct: 0.08,
+        rtHours: 6,
+        rtTempC: 21,
+        ctHours: 18,
+        ctTempC: 4,
+        residuePct: 0,
+      },
+    });
+    expect(exportedRecipe.success).toBe(true);
+    expect(exportedRecipe.recipe?.title).toBe("Saturday Neapolitan Batch");
+    expect(exportedRecipe.recipe?.servings).toBe(6);
+    expect(exportedRecipe.recipe?.ingredients.some((i) => i.name.includes("Extra Virgin Olive Oil"))).toBe(true);
+
+    const del = await deleteCustomPizzaPresetAction(saved.preset!.id);
+    expect(del.success).toBe(true);
+    expect(del.presets).toHaveLength(0);
   });
 });

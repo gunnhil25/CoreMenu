@@ -95,12 +95,36 @@ export interface UserRecord {
 
 export type SafeUser = Omit<UserRecord, "passwordHash">;
 
+export type PizzaYeastType = "CY" | "ADY" | "IDY" | "SSD" | "LSD";
+export type YeastCalculationMode = "fermentation" | "manual_pct";
+
+export interface PizzaDoughPreset {
+  id: string;
+  name: string;
+  description?: string;
+  doughBalls: number;
+  ballWeightG: number;
+  hydrationPct: number;
+  saltPct: number;
+  oilPct: number;
+  yeastType: PizzaYeastType;
+  yeastMode: YeastCalculationMode;
+  manualYeastPct: number;
+  rtHours: number;
+  rtTempC: number;
+  ctHours: number;
+  ctTempC: number;
+  residuePct: number;
+  isBuiltIn?: boolean;
+}
+
 export interface HouseholdSettingsRecord {
   id: string;
   householdName: string;
   currency: string;
   weeklyGroceryBudget: string;
   defaultStores: string[];
+  pizzaPresets?: PizzaDoughPreset[];
   updatedAt: string;
 }
 

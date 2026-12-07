@@ -216,4 +216,59 @@ test.describe.serial("CoreMenu End-to-End UI Flows", () => {
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { name: "Kitchen Cockpit" })).toBeVisible();
   });
+
+  test("7. Neapolitan Pizza Dough Calculator: AVPN DOP, custom 6x200g, 5 yeast types, mg/g toggle, presets & mobile layout", async () => {
+    await page.getByRole("link", { name: "Pizza Dough Calc" }).click();
+    await expect(page).toHaveURL(/\/pizza-dough$/);
+    await expect(
+      page.getByRole("heading", { name: /Neapolitan Pizza Dough Calculator/i })
+    ).toBeVisible();
+
+    // Default Official AVPN DOP preset
+    await expect(page.getByTestId("pizza-avpn-badge")).toContainText("AVPN DOP Compliant");
+    await expect(page.getByTestId("pizza-out-oil")).toHaveText("0.00 g");
+    await expect(page.getByTestId("pizza-out-total")).toContainText("6 × 250 g = 1,500 g");
+    await assertNoHorizontalOverflow(page, "/pizza-dough (desktop)");
+
+    // Switch to custom recipe inputs (6 balls, 200g, 60% water, 3% salt, 2% oil)
+    await page.locator("#pizza-balls").fill("6");
+    await page.locator("#pizza-ball-weight").fill("200");
+    await page.locator("#pizza-hydration").fill("60");
+    await page.locator("#pizza-salt").fill("3");
+    await page.locator("#pizza-oil").fill("2");
+
+    await expect(page.getByTestId("pizza-out-total")).toContainText("6 × 200 g = 1,200 g");
+    await expect(page.getByTestId("pizza-avpn-badge")).toContainText("Custom / Non-DOP");
+    await expect(page.getByTestId("pizza-out-oil")).not.toHaveText("0.00 g");
+
+    // Cycle all 5 yeast types (CY, ADY, IDY, SSD, LSD)
+    for (const code of ["CY", "ADY", "IDY", "SSD", "LSD"] as const) {
+      await page.getByTestId(`yeast-btn-${code}`).click();
+      await expect(page.getByTestId("pizza-out-yeast")).toBeVisible();
+    }
+
+    // Switch back to IDY and verify mg vs g unit toggle
+    await page.getByTestId("yeast-btn-IDY").click();
+    await page.getByTestId("yeast-unit-mg").click();
+    await expect(page.getByTestId("pizza-out-yeast")).toContainText("mg");
+    await page.getByTestId("yeast-unit-g").click();
+    await expect(page.getByTestId("pizza-out-yeast")).toContainText("g");
+    await page.getByTestId("yeast-unit-auto").click();
+
+    // Save custom preset
+    await page.locator("#pizza-preset-name").fill("Pixel Friday Night Dough");
+    await page.getByRole("button", { name: /Save Preset/i }).click();
+    await expect(page.getByText(/Saved custom preset "Pixel Friday Night Dough"/i)).toBeVisible();
+
+    // Save batch to Recipe Book
+    await page.getByLabel("Recipe Book title").fill("E2E Neapolitan Dough");
+    await page.getByRole("button", { name: /Save Batch to Recipe Book/i }).click();
+    await expect(page.getByText(/Saved "E2E Neapolitan Dough" to your Recipe Book/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open Recipe" })).toBeVisible();
+
+    // Check Pixel mobile viewport responsiveness (412x915)
+    await page.setViewportSize({ width: 412, height: 915 });
+    await assertNoHorizontalOverflow(page, "/pizza-dough (mobile 412px)");
+    await page.setViewportSize({ width: 1440, height: 900 });
+  });
 });

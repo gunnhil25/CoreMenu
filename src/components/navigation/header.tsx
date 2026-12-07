@@ -12,6 +12,7 @@ import {
   Settings,
   LogOut,
   UserCheck,
+  Pizza,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -82,6 +83,12 @@ export function Header({ user }: { user: SafeUser }) {
       </div>
 
       <div className="flex items-center gap-2">
+        <Button variant="outline" size="sm" asChild title="Neapolitan Pizza Dough Calculator">
+          <Link href="/pizza-dough">
+            <Pizza className="h-3.5 w-3.5 md:mr-1.5 text-primary" />
+            <span className="hidden md:inline">Pizza Dough</span>
+          </Link>
+        </Button>
         <Button variant="outline" size="sm" asChild className="hidden md:inline-flex">
           <Link href="/recipes?import=url">
             <Link2 className="h-3.5 w-3.5 mr-1.5" />

@@ -13,6 +13,7 @@ import {
   Server,
   ShieldCheck,
   PlusCircle,
+  Pizza,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +27,7 @@ const navSections = [
       { name: "Dashboard", href: "/", icon: LayoutDashboard },
       { name: "Recipe Book", href: "/recipes", icon: BookOpen },
       { name: "New Recipe", href: "/recipes/new", icon: PlusCircle },
+      { name: "Pizza Dough Calc", href: "/pizza-dough", icon: Pizza },
     ],
   },
   {

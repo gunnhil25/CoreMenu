@@ -32,6 +32,7 @@ import {
   type PantryGenerationMode,
   type PantryItemRecord,
   type PantryLocation,
+  type PizzaDoughPreset,
   type QuickStapleRecord,
   type RecipeIngredient,
   type RecipeRecord,
@@ -80,6 +81,7 @@ function defaultHouseholdSettings(): HouseholdSettingsRecord {
     currency: "AUD",
     weeklyGroceryBudget: "220.00",
     defaultStores: ["Woolworths", "Coles", "Aldi", "Butcher", "Asian Grocer"],
+    pizzaPresets: [],
     updatedAt: new Date().toISOString(),
   };
 }
@@ -369,6 +371,7 @@ async function applyPayloadToDb(payload: {
     currency: payload.householdSettings.currency,
     weeklyGroceryBudget: payload.householdSettings.weeklyGroceryBudget,
     defaultStores: payload.householdSettings.defaultStores,
+    pizzaPresets: payload.householdSettings.pizzaPresets ?? [],
     updatedAt: new Date(),
   });
 
@@ -896,6 +899,7 @@ export const store = {
           currency: rows[0].currency,
           weeklyGroceryBudget: rows[0].weeklyGroceryBudget,
           defaultStores: rows[0].defaultStores ?? [],
+          pizzaPresets: rows[0].pizzaPresets ?? [],
           updatedAt: isoString(rows[0].updatedAt),
         };
       }
@@ -906,6 +910,7 @@ export const store = {
         currency: def.currency,
         weeklyGroceryBudget: def.weeklyGroceryBudget,
         defaultStores: def.defaultStores,
+        pizzaPresets: def.pizzaPresets ?? [],
         updatedAt: new Date(),
       });
       return def;
@@ -918,6 +923,7 @@ export const store = {
     currency?: string;
     weeklyGroceryBudget?: number;
     defaultStores?: string[];
+    pizzaPresets?: PizzaDoughPreset[];
   }): Promise<HouseholdSettingsRecord> {
     const current = await this.getHouseholdSettings();
     const next: HouseholdSettingsRecord = {
@@ -929,6 +935,7 @@ export const store = {
           ? Math.max(0, patch.weeklyGroceryBudget).toFixed(2)
           : current.weeklyGroceryBudget,
       defaultStores: patch.defaultStores ?? current.defaultStores,
+      pizzaPresets: patch.pizzaPresets ?? current.pizzaPresets ?? [],
       updatedAt: new Date().toISOString(),
     };
 
@@ -940,6 +947,7 @@ export const store = {
           currency: next.currency,
           weeklyGroceryBudget: next.weeklyGroceryBudget,
           defaultStores: next.defaultStores,
+          pizzaPresets: next.pizzaPresets ?? [],
           updatedAt: new Date(),
         })
         .where(eq(householdSettings.id, toUuid(current.id)));
