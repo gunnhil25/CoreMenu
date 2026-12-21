@@ -12,7 +12,6 @@ import {
   Settings,
   LogOut,
   UserCheck,
-  Pizza,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -69,7 +68,7 @@ export function Header({ user }: { user: SafeUser }) {
             CoreMenu
           </span>
         </div>
-        <div className="hidden sm:flex items-center gap-2.5 text-xs text-muted-foreground font-mono tabular-nums bg-muted/60 border border-border/60 px-3 py-1.5 rounded-lg">
+        <div className="hidden sm:flex items-center gap-2.5 h-8 text-xs text-muted-foreground font-mono tabular-nums bg-muted/60 border border-border/60 px-3 rounded-lg">
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 text-primary shrink-0" />
             <span>{dateLabel}</span>
@@ -83,12 +82,6 @@ export function Header({ user }: { user: SafeUser }) {
       </div>
 
       <div className="flex items-center gap-2">
-        <Button variant="outline" size="sm" asChild title="Neapolitan Pizza Dough Calculator">
-          <Link href="/pizza-dough">
-            <Pizza className="h-3.5 w-3.5 md:mr-1.5 text-primary" />
-            <span className="hidden md:inline">Pizza Dough</span>
-          </Link>
-        </Button>
         <Button variant="outline" size="sm" asChild className="hidden md:inline-flex">
           <Link href="/recipes?import=url">
             <Link2 className="h-3.5 w-3.5 mr-1.5" />
@@ -108,7 +101,7 @@ export function Header({ user }: { user: SafeUser }) {
 
         <Link
           href="/settings"
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-background/60 hover:bg-muted/60 transition-colors text-xs"
+          className="h-8 flex items-center gap-2 px-3 rounded-lg border bg-background/60 hover:bg-muted/60 transition-colors text-xs"
           title="Settings & Household Management"
         >
           <UserCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
@@ -117,7 +110,7 @@ export function Header({ user }: { user: SafeUser }) {
           </span>
           <Badge
             variant={user.role === "admin" ? "info" : "outline"}
-            className="text-[9px] px-1 py-0 font-mono uppercase hidden md:inline-flex"
+            className="text-[10px] px-2 py-0.5 font-mono uppercase hidden md:inline-flex"
           >
             {user.role}
           </Badge>

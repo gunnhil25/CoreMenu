@@ -410,14 +410,14 @@ export function PizzaDoughView({
                   onChange={(e) => setPresetNameInput(e.target.value)}
                 />
               </div>
-              <Button type="submit" size="sm" disabled={isPending} className="h-10 shrink-0 gap-1.5">
+              <Button type="submit" size="sm" disabled={isPending} className="h-9 shrink-0 gap-1.5">
                 <Save className="h-3.5 w-3.5" />
                 Save Preset
               </Button>
             </form>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {allPresets.map((preset) => {
               const isSelected = preset.id === selectedPresetId;
               return (
@@ -426,7 +426,7 @@ export function PizzaDoughView({
                     type="button"
                     onClick={() => applyPreset(preset)}
                     className={cn(
-                      "px-2.5 py-1 text-xs font-medium border transition-colors",
+                      "px-3 py-1.5 text-xs font-medium border transition-colors",
                       preset.isBuiltIn ? "rounded-lg" : "rounded-l-lg",
                       isSelected
                         ? "bg-primary text-primary-foreground border-primary"
@@ -450,7 +450,7 @@ export function PizzaDoughView({
                       type="button"
                       aria-label={`Delete preset ${preset.name}`}
                       onClick={() => handleDeletePreset(preset.id, preset.name)}
-                      className="px-1.5 py-1 text-xs border border-l-0 rounded-r-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                      className="px-2 py-1.5 text-xs border border-l-0 rounded-r-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -461,7 +461,7 @@ export function PizzaDoughView({
           </div>
 
           {!result.avpnCompliance.isCompliant && (
-            <div className="text-[11px] text-muted-foreground bg-muted/40 border rounded-lg px-3 py-2">
+            <div className="text-[11px] text-muted-foreground bg-muted/40 border rounded-lg px-3.5 py-2.5">
               <span className="font-semibold text-foreground">Non-DOP differences: </span>
               {result.avpnCompliance.reasons.join(" • ")}
             </div>
@@ -494,7 +494,7 @@ export function PizzaDoughView({
                       size="icon"
                       aria-label="Decrease dough balls"
                       onClick={() => stepBalls(-1)}
-                      className="h-10 w-10 shrink-0"
+                      className="h-9 w-9 shrink-0"
                     >
                       <Minus className="h-4 w-4" />
                     </Button>
@@ -514,7 +514,7 @@ export function PizzaDoughView({
                       size="icon"
                       aria-label="Increase dough balls"
                       onClick={() => stepBalls(1)}
-                      className="h-10 w-10 shrink-0"
+                      className="h-9 w-9 shrink-0"
                     >
                       <Plus className="h-4 w-4" />
                     </Button>
@@ -530,7 +530,7 @@ export function PizzaDoughView({
                       size="icon"
                       aria-label="Decrease ball weight"
                       onClick={() => stepBallWeight(-10)}
-                      className="h-10 w-10 shrink-0"
+                      className="h-9 w-9 shrink-0"
                     >
                       <Minus className="h-4 w-4" />
                     </Button>
@@ -550,7 +550,7 @@ export function PizzaDoughView({
                       size="icon"
                       aria-label="Increase ball weight"
                       onClick={() => stepBallWeight(10)}
-                      className="h-10 w-10 shrink-0"
+                      className="h-9 w-9 shrink-0"
                     >
                       <Plus className="h-4 w-4" />
                     </Button>
@@ -662,7 +662,7 @@ export function PizzaDoughView({
                         data-testid={`yeast-btn-${code}`}
                         onClick={() => setYeastType(code)}
                         className={cn(
-                          "py-2 px-1 rounded-lg border text-xs font-mono font-bold transition-colors",
+                          "py-2 px-2 rounded-lg border text-xs font-mono font-bold transition-colors",
                           active
                             ? "bg-primary text-primary-foreground border-primary shadow-sm"
                             : "bg-background hover:bg-muted text-muted-foreground hover:text-foreground"
@@ -844,7 +844,7 @@ export function PizzaDoughView({
                         : "100% baker's baseline"}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right space-y-1">
                     <div
                       className="text-lg sm:text-xl font-bold font-mono text-foreground"
                       data-testid="pizza-out-flour"
@@ -868,7 +868,7 @@ export function PizzaDoughView({
                         : "Cool or room-temp water"}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right space-y-1">
                     <div
                       className="text-lg sm:text-xl font-bold font-mono text-sky-600 dark:text-sky-400"
                       data-testid="pizza-out-water"
@@ -888,7 +888,7 @@ export function PizzaDoughView({
                       Dissolve in water before adding flour
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right space-y-1">
                     <div
                       className="text-lg sm:text-xl font-bold font-mono text-foreground"
                       data-testid="pizza-out-salt"
@@ -912,7 +912,7 @@ export function PizzaDoughView({
                         : `Equiv. ${result.compressedYeastPctEquivalent.toFixed(3)}% fresh CY`}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right space-y-1">
                     <div
                       className="text-lg sm:text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400"
                       data-testid="pizza-out-yeast"
@@ -934,7 +934,7 @@ export function PizzaDoughView({
                         : "Fold in after dough starts coming together"}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right space-y-1">
                     <div
                       className="text-lg sm:text-xl font-bold font-mono text-foreground"
                       data-testid="pizza-out-oil"
@@ -1023,7 +1023,7 @@ export function PizzaDoughView({
                     size="sm"
                     disabled={isPending}
                     onClick={handleSaveAsRecipe}
-                    className="gap-1.5 shrink-0 h-10"
+                    className="gap-1.5 shrink-0 h-9"
                   >
                     <BookmarkPlus className="h-4 w-4" />
                     Save Batch to Recipe Book

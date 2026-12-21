@@ -517,7 +517,7 @@ export function RecipeForm({ mode, initialRecipe, defaultStores }: RecipeFormPro
           {ingredients.map((ing, idx) => (
             <div
               key={ing.id}
-              className="p-3 rounded-xl border bg-muted/20 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end"
+              className="p-3.5 rounded-xl border bg-muted/20 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end"
             >
               <div className="md:col-span-2 space-y-1">
                 <Label className="text-[10px]">Qty</Label>
@@ -602,7 +602,7 @@ export function RecipeForm({ mode, initialRecipe, defaultStores }: RecipeFormPro
                   />
                 </div>
               </div>
-              <div className="md:col-span-1 flex items-center justify-between gap-1">
+              <div className="md:col-span-1 h-9 flex items-center justify-between gap-1">
                 <label className="flex items-center gap-1 text-[10px] cursor-pointer" title="Pantry staple">
                   <input
                     type="checkbox"
@@ -651,7 +651,7 @@ export function RecipeForm({ mode, initialRecipe, defaultStores }: RecipeFormPro
           {steps.map((st, idx) => (
             <div
               key={st.id}
-              className="p-3 rounded-xl border bg-muted/20 space-y-2.5"
+              className="p-3.5 rounded-xl border bg-muted/20 space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-primary">Step {idx + 1}</span>

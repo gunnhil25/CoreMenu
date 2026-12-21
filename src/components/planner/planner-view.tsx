@@ -358,7 +358,7 @@ export function PlannerView({
 
           return (
             <Card key={dateIso} className="flex flex-col">
-              <CardHeader className="p-3.5 pb-2 border-b bg-muted/20">
+              <CardHeader className="p-3.5 pb-2.5 space-y-1 border-b bg-muted/20">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-xs font-bold uppercase tracking-wider">
                     {dayLabel}
@@ -381,7 +381,7 @@ export function PlannerView({
                 </p>
               </CardHeader>
 
-              <CardContent className="p-2.5 flex-1 space-y-2">
+              <CardContent className="p-3 flex-1 space-y-2.5">
                 {dayEntries.length === 0 ? (
                   <button
                     type="button"
@@ -397,7 +397,7 @@ export function PlannerView({
                     return (
                       <div
                         key={entry.id}
-                        className={`p-2 rounded-lg border text-xs space-y-1.5 transition-colors ${
+                        className={`p-2.5 rounded-lg border text-xs space-y-1.5 transition-colors ${
                           entry.isCompleted
                             ? "bg-muted/40 opacity-65"
                             : "bg-background/60"
@@ -406,7 +406,7 @@ export function PlannerView({
                         <div className="flex items-center justify-between gap-1">
                           <Badge
                             variant={entry.isBatchPrep ? "success" : entry.isLeftover ? "info" : "outline"}
-                            className="text-[9px] uppercase px-1.5 py-0"
+                            className="text-[10px] uppercase px-2 py-0.5"
                           >
                             {entry.mealSlot}
                           </Badge>

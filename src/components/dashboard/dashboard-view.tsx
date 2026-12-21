@@ -185,7 +185,7 @@ export function DashboardView({
     <div className="space-y-6">
       {/* Page Title */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
+        <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Kitchen Cockpit
           </h1>
@@ -212,7 +212,7 @@ export function DashboardView({
       {/* KPI Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
-          <CardContent className="p-5 flex items-start justify-between">
+          <CardContent className="p-5 flex items-start justify-between gap-3">
             <div className="space-y-1">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Recipe Book
@@ -229,7 +229,7 @@ export function DashboardView({
         </Card>
 
         <Card>
-          <CardContent className="p-5 flex items-start justify-between">
+          <CardContent className="p-5 flex items-start justify-between gap-3">
             <div className="space-y-1">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Planned This Week
@@ -277,7 +277,7 @@ export function DashboardView({
         </Card>
 
         <Card>
-          <CardContent className="p-5 flex items-start justify-between">
+          <CardContent className="p-5 flex items-start justify-between gap-3">
             <div className="space-y-1">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Prepped Stash
@@ -336,7 +336,7 @@ export function DashboardView({
                   return (
                     <div
                       key={entry.id}
-                      className="p-3 rounded-xl border bg-muted/20 flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-xl border bg-muted/20 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-1.5">
@@ -391,7 +391,7 @@ export function DashboardView({
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-xs">
-                <div className="p-2 rounded-lg bg-muted/40 border">
+                <div className="p-3 rounded-lg bg-muted/40 border space-y-0.5">
                   <span className="text-[10px] text-muted-foreground uppercase block">
                     Protein
                   </span>
@@ -402,7 +402,7 @@ export function DashboardView({
                     / {user.dailyProteinGoal}g
                   </span>
                 </div>
-                <div className="p-2 rounded-lg bg-muted/40 border">
+                <div className="p-3 rounded-lg bg-muted/40 border space-y-0.5">
                   <span className="text-[10px] text-muted-foreground uppercase block">
                     Carbs
                   </span>
@@ -413,7 +413,7 @@ export function DashboardView({
                     / {user.dailyCarbsGoal}g
                   </span>
                 </div>
-                <div className="p-2 rounded-lg bg-muted/40 border">
+                <div className="p-3 rounded-lg bg-muted/40 border space-y-0.5">
                   <span className="text-[10px] text-muted-foreground uppercase block">
                     Fat
                   </span>
@@ -598,7 +598,7 @@ export function DashboardView({
                   {activeLeftovers.slice(0, 4).map((batch) => (
                     <div
                       key={batch.id}
-                      className="p-2.5 rounded-lg border bg-muted/20 flex items-center justify-between gap-2 text-xs"
+                      className="p-3 rounded-lg border bg-muted/20 flex items-center justify-between gap-2 text-xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         {batch.storageLocation === "freezer" ? (

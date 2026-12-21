@@ -473,8 +473,8 @@ export function RecipeDetailView({
         </Card>
 
         <Card className="lg:col-span-6">
-          <CardContent className="p-4 grid grid-cols-5 gap-2 text-center">
-            <div className="p-2 rounded-lg bg-muted/30">
+          <CardContent className="p-4 grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+            <div className="p-2.5 sm:p-3 rounded-lg bg-muted/30 border border-border/50 space-y-0.5">
               <span className="text-[10px] uppercase text-muted-foreground block">
                 Kcal / srv
               </span>
@@ -482,7 +482,7 @@ export function RecipeDetailView({
                 {recipe.caloriesPerServing ?? "-"}
               </span>
             </div>
-            <div className="p-2 rounded-lg bg-muted/30">
+            <div className="p-2.5 sm:p-3 rounded-lg bg-muted/30 border border-border/50 space-y-0.5">
               <span className="text-[10px] uppercase text-muted-foreground block">
                 Protein
               </span>
@@ -490,7 +490,7 @@ export function RecipeDetailView({
                 {recipe.proteinPerServing ? `${recipe.proteinPerServing}g` : "-"}
               </span>
             </div>
-            <div className="p-2 rounded-lg bg-muted/30">
+            <div className="p-2.5 sm:p-3 rounded-lg bg-muted/30 border border-border/50 space-y-0.5">
               <span className="text-[10px] uppercase text-muted-foreground block">
                 Carbs
               </span>
@@ -498,7 +498,7 @@ export function RecipeDetailView({
                 {recipe.carbsPerServing ? `${recipe.carbsPerServing}g` : "-"}
               </span>
             </div>
-            <div className="p-2 rounded-lg bg-muted/30">
+            <div className="p-2.5 sm:p-3 rounded-lg bg-muted/30 border border-border/50 space-y-0.5">
               <span className="text-[10px] uppercase text-muted-foreground block">
                 Fat
               </span>
@@ -506,7 +506,7 @@ export function RecipeDetailView({
                 {recipe.fatPerServing ? `${recipe.fatPerServing}g` : "-"}
               </span>
             </div>
-            <div className="p-2 rounded-lg bg-muted/30">
+            <div className="p-2.5 sm:p-3 rounded-lg bg-muted/30 border border-border/50 space-y-0.5">
               <span className="text-[10px] uppercase text-muted-foreground block">
                 Batch Cost
               </span>
@@ -545,7 +545,7 @@ export function RecipeDetailView({
                   key={ing.id}
                   type="button"
                   onClick={() => toggleIngredientCheck(ing.id)}
-                  className={`w-full text-left p-2.5 rounded-lg border flex items-start justify-between gap-2 transition-colors ${
+                  className={`w-full text-left p-3 rounded-lg border flex items-start justify-between gap-2 transition-colors ${
                     isDone
                       ? "bg-muted/40 opacity-60 line-through"
                       : "bg-background/50 hover:bg-muted/30"
@@ -562,7 +562,7 @@ export function RecipeDetailView({
                       </span>
                     )}
                   </div>
-                  <Badge variant="outline" className="text-[9px] shrink-0">
+                  <Badge variant="outline" className="text-[10px] px-2 py-0.5 shrink-0">
                     {ing.aisle}
                   </Badge>
                 </button>
@@ -584,7 +584,7 @@ export function RecipeDetailView({
               return (
                 <div
                   key={step.id}
-                  className="p-3.5 rounded-xl border bg-muted/15 space-y-1.5"
+                  className="p-4 rounded-xl border bg-muted/15 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -629,7 +629,7 @@ export function RecipeDetailView({
             {cookLogs.slice(0, 5).map((log) => (
               <div
                 key={log.id}
-                className="p-2.5 rounded-lg border bg-muted/20 flex items-center justify-between text-xs"
+                className="p-3 rounded-lg border bg-muted/20 flex items-center justify-between text-xs"
               >
                 <div>
                   <span className="font-semibold">{formatDate(log.cookedAt)}</span> —{" "}

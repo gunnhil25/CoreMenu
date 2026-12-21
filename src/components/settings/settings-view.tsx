@@ -310,7 +310,7 @@ export function SettingsView({
       )}
 
       <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="flex flex-wrap h-auto gap-1">
+        <TabsList className="flex flex-wrap h-auto gap-1 w-fit">
           <TabsTrigger value="profile">
             <User className="h-3.5 w-3.5 mr-1.5" />
             Profile & Macros
@@ -596,7 +596,7 @@ export function SettingsView({
                 {staples.map((st) => (
                   <div
                     key={st.id}
-                    className="p-2.5 rounded-lg border flex items-center justify-between text-xs"
+                    className="p-3 rounded-lg border flex items-center justify-between text-xs"
                   >
                     <div>
                       <p className="font-semibold">{st.name}</p>
@@ -690,19 +690,19 @@ export function SettingsView({
                 {users.map((u) => (
                   <div
                     key={u.id}
-                    className="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 text-xs"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-sm">{u.name}</span>
                         <Badge
                           variant={u.role === "admin" ? "info" : "outline"}
-                          className="uppercase text-[9px]"
+                          className="uppercase text-[10px] px-2 py-0.5"
                         >
                           {u.role}
                         </Badge>
                         {!u.isActive && (
-                          <Badge variant="destructive" className="text-[9px]">
+                          <Badge variant="destructive" className="text-[10px] px-2 py-0.5">
                             Inactive
                           </Badge>
                         )}

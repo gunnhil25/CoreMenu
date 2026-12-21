@@ -354,7 +354,7 @@ export function CookModeView({
                       : ""
                   }
                 >
-                  <CardContent className="p-3.5 flex items-center justify-between gap-3">
+                  <CardContent className="p-4 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-xs font-semibold">{t.label}</p>
                       <p className="text-2xl font-mono font-extrabold tabular-nums">
@@ -469,7 +469,7 @@ export function CookModeView({
                           return next;
                         })
                       }
-                      className={`w-full text-left p-2 rounded-lg border text-xs transition-colors ${
+                      className={`w-full text-left p-2.5 rounded-lg border text-xs transition-colors ${
                         done ? "opacity-50 line-through bg-muted/40" : "hover:bg-muted/30"
                       }`}
                     >

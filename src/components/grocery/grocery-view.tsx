@@ -520,7 +520,7 @@ export function GroceryView({
                   <button
                     type="button"
                     onClick={() => setStoreFilter("all")}
-                    className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
+                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${
                       storeFilter === "all"
                         ? "bg-primary text-primary-foreground border-primary"
                         : "text-muted-foreground hover:text-foreground"
@@ -533,7 +533,7 @@ export function GroceryView({
                       key={s}
                       type="button"
                       onClick={() => setStoreFilter(s)}
-                      className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
+                      className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${
                         storeFilter === s
                           ? "bg-primary text-primary-foreground border-primary"
                           : "text-muted-foreground hover:text-foreground"
@@ -650,7 +650,7 @@ export function GroceryView({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {groupedItems.map(([groupName, groupItems]) => (
                 <Card key={groupName}>
-                  <CardHeader className="p-4 pb-2 border-b bg-muted/20">
+                  <CardHeader className="p-4 pb-3 border-b bg-muted/20">
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-sm font-bold">{groupName}</CardTitle>
                       <Badge variant="outline" className="font-mono text-[10px]">
@@ -658,7 +658,7 @@ export function GroceryView({
                       </Badge>
                     </div>
                   </CardHeader>
-                  <CardContent className="p-2 space-y-1.5">
+                  <CardContent className="p-3 space-y-2">
                     {groupItems.map((item) => {
                       const qtyText = [formatQuantity(item.quantity), item.unit]
                         .filter(Boolean)
@@ -701,7 +701,7 @@ export function GroceryView({
                               </p>
                               <div className="flex flex-wrap items-center gap-1.5">
                                 {item.store && (
-                                  <Badge variant="secondary" className="text-[9px] py-0">
+                                  <Badge variant="secondary" className="text-[10px] px-2 py-0.5">
                                     {item.store}
                                   </Badge>
                                 )}
@@ -710,7 +710,7 @@ export function GroceryView({
                                     variant={
                                       item.inPantryFlag === "stocked" ? "success" : "warning"
                                     }
-                                    className="text-[9px] py-0"
+                                    className="text-[10px] px-2 py-0.5"
                                   >
                                     {item.pantryNote || "In Pantry"}
                                   </Badge>

@@ -367,7 +367,7 @@ export function PantryView({
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="h-4 w-4 text-muted-foreground absolute left-3 top-2.5" />
+              <Search className="h-4 w-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 placeholder="Search pantry..."
                 value={search}
@@ -382,7 +382,7 @@ export function PantryView({
               const expDays = daysUntilIso(item.expiresAt, todayIso);
               return (
                 <Card key={item.id}>
-                  <CardContent className="p-4 space-y-2.5">
+                  <CardContent className="p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="font-semibold text-sm">{item.name}</p>
@@ -551,7 +551,7 @@ export function PantryView({
                   key={batch.id}
                   className={batch.remainingPortions === 0 ? "opacity-60" : ""}
                 >
-                  <CardContent className="p-4 space-y-3">
+                  <CardContent className="p-4 sm:p-5 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         {batch.storageLocation === "freezer" ? (
@@ -581,7 +581,7 @@ export function PantryView({
                         <span className="font-mono font-bold">
                           {batch.remainingPortions} / {batch.totalPortions} portions left
                         </span>
-                        <Badge variant="outline" className="uppercase text-[9px]">
+                        <Badge variant="outline" className="uppercase text-[10px] px-2 py-0.5">
                           {batch.storageLocation}
                         </Badge>
                       </div>
@@ -646,7 +646,7 @@ export function PantryView({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {matches.map((m) => (
                 <Card key={m.recipe.id}>
-                  <CardContent className="p-4 space-y-3">
+                  <CardContent className="p-4 sm:p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <Link

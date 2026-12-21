@@ -299,7 +299,7 @@ export function RecipesView({
         <CardContent className="p-4 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div className="md:col-span-5 relative">
-              <Search className="h-4 w-4 text-muted-foreground absolute left-3 top-2.5" />
+              <Search className="h-4 w-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 aria-label="Search recipes"
                 placeholder="Search title, ingredient, cuisine, or tag..."
@@ -363,7 +363,7 @@ export function RecipesView({
               size="sm"
               variant={favoritesOnly ? "default" : "outline"}
               onClick={() => setFavoritesOnly((v) => !v)}
-              className="h-7 text-xs"
+              className="h-8 px-3 text-xs"
             >
               <Heart className="h-3 w-3 mr-1" />
               Favorites
@@ -373,7 +373,7 @@ export function RecipesView({
               size="sm"
               variant={highProteinOnly ? "default" : "outline"}
               onClick={() => setHighProteinOnly((v) => !v)}
-              className="h-7 text-xs"
+              className="h-8 px-3 text-xs"
             >
               <Flame className="h-3 w-3 mr-1" />
               High Protein (30g+)
@@ -385,7 +385,7 @@ export function RecipesView({
               onClick={() =>
                 setMaxTimeFilter((prev) => (prev === "30" ? "all" : "30"))
               }
-              className="h-7 text-xs"
+              className="h-8 px-3 text-xs"
             >
               <Clock className="h-3 w-3 mr-1" />
               Under 30m
@@ -468,7 +468,7 @@ export function RecipesView({
                   </button>
                 </Link>
 
-                <CardContent className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <CardContent className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
                     <Link
                       href={`/recipes/${recipe.id}`}
@@ -490,7 +490,7 @@ export function RecipesView({
                           <Badge
                             key={tag}
                             variant="secondary"
-                            className="text-[10px] px-2 py-0"
+                            className="text-[10px] px-2 py-0.5"
                           >
                             {tag}
                           </Badge>
